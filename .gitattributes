@@ -1,0 +1,4 @@
+*.h linguist-language=C++
+src/crt_sites.h linguist-generated
+src/x87_sites.h linguist-generated
+tests/ref_trig.h linguist-generated
