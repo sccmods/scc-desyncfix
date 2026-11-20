@@ -13,7 +13,6 @@ da=CO-OP-SYNKRETTELSE
 ru=ФИКС РАССИНХРОНА
 uk=ФІКС РОЗСИНХРОНУ
 zh=合作不同步修复
-ar=إصلاح تزامن التعاوني
 
 en=Stops co-op games falling out of sync.
 fr=Empêche les parties en coop de se désynchroniser.
@@ -27,7 +26,6 @@ da=Forhindrer, at co-op-spil kommer ud af synk.
 ru=Не дает кооперативной игре рассинхронизироваться.
 uk=Не дає кооперативній грі розсинхронізуватися.
 zh=防止合作游戏出现不同步。
-ar=يمنع خروج جلسات التعاوني عن التزامن.
 
 en=D3DX MATH
 fr=CALCULS D3DX
@@ -41,7 +39,6 @@ da=D3DX-MATEMATIK
 ru=МАТЕМАТИКА D3DX
 uk=МАТЕМАТИКА D3DX
 zh=D3DX 运算
-ar=حسابات D3DX
 
 en=VANILLA
 fr=ORIGINAL
@@ -55,7 +52,6 @@ da=ORIGINAL
 ru=ОРИГИНАЛ
 uk=ОРИГІНАЛЬНА
 zh=原版
-ar=الأصلي
 
 en=REFERENCE
 fr=RÉFÉRENCE
@@ -69,7 +65,6 @@ da=REFERENCE
 ru=ЭТАЛОН
 uk=ЕТАЛОННА
 zh=参考
-ar=مرجعي
 
 en=DETERMINISTIC
 fr=DÉTERMINISTE
@@ -83,7 +78,6 @@ da=DETERMINISTISK
 ru=ДЕТЕРМИНИРОВАННАЯ
 uk=ДЕТЕРМІНОВАНА
 zh=确定性
-ar=حتمي
 
 en=Keeps co-op in sync between different PCs. Leave on DETERMINISTIC.
 fr=Garde la coop synchronisée entre PC différents. Laissez sur DÉTERMINISTE.
@@ -97,7 +91,6 @@ da=Holder co-op i synk mellem forskellige pc'er. Lad den stå på DETERMINISTISK
 ru=Синхронизирует кооператив между разными ПК. Оставьте «ДЕТЕРМИНИРОВАННАЯ».
 uk=Зберігає синхронність кооперативу між різними ПК. Залиште ДЕТЕРМІНОВАНА.
 zh=让不同电脑间的合作保持同步。请保持“确定性”。
-ar=يحافظ على تزامن التعاوني بين أجهزة مختلفة. اتركه على حتمي.
 
 en=SAFE X87 MATH
 fr=CALCULS X87 SÛRS
@@ -111,7 +104,6 @@ da=SIKKER X87-MATEMATIK
 ru=НАДЕЖНАЯ X87-МАТЕМАТИКА
 uk=НАДІЙНА МАТЕМАТИКА X87
 zh=安全 X87 运算
-ar=حسابات X87 آمنة
 
 en=Same math on every CPU, so co-op stays in sync.
 fr=Mêmes calculs sur tous les processeurs : la coop reste synchronisée.
@@ -125,7 +117,6 @@ da=Samme matematik på alle CPU'er, så co-op forbliver i synk.
 ru=Одинаковые вычисления на любом ЦП, чтобы кооператив не рассинхронизировался.
 uk=Однакові обчислення на кожному процесорі, тож кооператив лишається синхронним.
 zh=每个 CPU 的计算结果一致，合作保持同步。
-ar=الحسابات نفسها على كل معالج ليبقى التعاوني متزامنا.
 
 en=SAFE CRT MATH
 fr=CALCULS CRT SÛRS
@@ -139,4 +130,3 @@ da=SIKKER CRT-MATEMATIK
 ru=НАДЕЖНАЯ CRT-МАТЕМАТИКА
 uk=НАДІЙНА МАТЕМАТИКА CRT
 zh=安全 CRT 运算
-ar=حسابات CRT آمنة
