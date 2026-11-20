@@ -2,16 +2,16 @@
 # One group per English text (en=...), then each language. check-ini lists what is missing.
 
 en=CO-OP DESYNC FIX
-fr=CORRECTIF DÉSYNCHRO COOP
-it=CORREZIONE DESYNC CO-OP
+fr=ANTI-DÉSYNCHRO COOP
+it=ANTI-DESYNC CO-OP
 de=KOOP-DESYNC-FIX
-es=ARREGLO DE DESINCRONIZACIÓN
+es=ANTIDESINCRONIZACIÓN
 nb=CO-OP SYNKFIKS
 nl=COÖP-DESYNC-FIX
 sv=FIX MOT CO-OP-DESYNK
 da=CO-OP-DESYNKRETTELSE
-ru=ИСПРАВЛЕНИЕ РАССИНХРОНА
-uk=ВИПРАВЛЕННЯ РОЗСИНХРОНУ
+ru=ФИКС РАССИНХРОНА
+uk=ФІКС РОЗСИНХРОНУ
 zh=合作不同步修复
 ar=إصلاح تزامن التعاوني
 
