@@ -1,4 +1,6 @@
-// ConvictionDesyncFix - Ultimate ASI Loader plugin for Splinter Cell: Conviction (PC, Conviction_game.exe 1.04).
+// ConvictionDesyncFix - Ultimate ASI Loader plugin for Splinter Cell: Conviction (PC,
+// Conviction_game.exe retail 1.04 or Ubisoft Connect 2015; each build has its own generated site
+// tables, see sites.h. Any other build: nothing is patched). Addresses below are retail 1.04.
 //
 // Co-op and multiplayer are deterministic lockstep (Quazal Net-Z SyncSim): the machines only exchange
 // inputs, each one runs the whole simulation, and checksums end the session ("simulation out of
@@ -16,12 +18,13 @@
 //  2. Inline x87 transcendentals. The game code has FSIN/FCOS/FSINCOS/FPTAN/FPATAN/FYL2X/F2XM1
 //     inline (e.g. FVector::Rotation at 0x4511AB); their low bits are microcode-specific. Each one
 //     (326 of 331; the other 5 are dead x87 fallbacks in the CRT) is redirected through a trampoline
-//     to a handler computing the value with the SSE2 CRT (detmath.h). Table: x87_sites.h.
+//     to a handler computing the value with the SSE2 CRT (detmath.h). Table: x87_sites.h (Ubisoft
+//     Connect: x87_sites_ubi2015.h, the same 326 sites).
 //  3. Static CRT math dispatchers (sin, cos, atan2, pow, exp, log, ... 23 entry points). They use the
 //     SSE2 code only if MXCSR == 0x1F80 and the x87 exceptions are masked, otherwise the x87 code;
 //     the final JNE is NOPed so the SSE2 code always runs. The SSE2 sin/cos/tan also jump to their x87
 //     versions for large arguments (|x| > 12288 tan, > ~86016 sin/cos); those 3 jumps go to our own
-//     argument reduction instead (detmath::Reduce). Table: crt_sites.h.
+//     argument reduction instead (detmath::Reduce). Table: crt_sites.h (crt_sites_ubi2015.h).
 //  4. MathHash: a hash of the math outputs for fixed inputs, written to the log. Every player must see
 //     the same value, otherwise their machines will desync.
 //
@@ -37,11 +40,13 @@
 #include "detmath.h"
 #include "d3dxdet.h"
 #include "patcher.h"
-#include "crt_sites.h"
+#include "sites.h"
+#include "scc.h"
 
 namespace {
 
 HMODULE g_self;
+const SiteTables* g_sites;   // tables of the running exe build (Init)
 FILE* g_log;
 char g_dir[MAX_PATH];
 
@@ -156,24 +161,14 @@ void ApplyD3DX() {
 // ---------------------------------------------------------------------------------------------
 // x87 sites and CRT dispatchers
 // ---------------------------------------------------------------------------------------------
-bool IsGameExe() {
-    // Conviction_game.exe 1.04: PE timestamp and image size (the sites themselves are byte-checked
-    // before patching). The old check wanted SizeOfImage > 0x1400000, which the real exe
-    // (0x1121000) never passed, so nothing was ever patched.
-    auto* base = (uint8_t*)GetModuleHandleA(nullptr);
-    auto* nt = (IMAGE_NT_HEADERS32*)(base + ((IMAGE_DOS_HEADER*)base)->e_lfanew);
-    return (uintptr_t)base == 0x400000 && nt->FileHeader.TimeDateStamp == 0x4BF6EA5E &&
-           nt->OptionalHeader.SizeOfImage == 0x1121000;
-}
-
 void ApplyX87() {
     if (!g_cfg.x87Trig) { Log("x87: disabled (X87Trig=0)"); return; }
     patcher::Arena arena;
     if (!arena.Init(0x10000)) { Log("x87: VirtualAlloc failed"); return; }
     int ok = 0, bad = 0;
     for (int pass = 0; pass < 2; pass++) {          // hosts first, then sites using their dead bytes
-        for (int i = 0; i < kX87SiteCount; i++) {
-            const X87Site& s = kX87Sites[i];
+        for (int i = 0; i < g_sites->x87Count; i++) {
+            const X87Site& s = g_sites->x87[i];
             if ((s.cave != 0) != (pass == 1)) continue;
             patcher::Result r = patcher::PatchSite(arena, s, s.va, s.cave, 0);
             if (r == patcher::OK) { ok++; continue; }
@@ -183,13 +178,13 @@ void ApplyX87() {
             Log("x87: window 0x%08X skipped: %s", s.va, why[r]);
         }
     }
-    Log("x87: %d of %d windows patched (%d skipped); trampolines at %p, %u bytes", ok, kX87SiteCount, bad,
+    Log("x87: %d of %d windows patched (%d skipped); trampolines at %p, %u bytes", ok, g_sites->x87Count, bad,
         arena.base, (unsigned)(arena.cur - arena.base));
 }
 
 void ApplyCrt() {
     if (!g_cfg.crtSse2) { Log("CRT: disabled (CrtSse2=0)"); return; }
-    volatile int* use = (volatile int*)(uintptr_t)kUseSse2MathFcns;
+    volatile int* use = (volatile int*)(uintptr_t)g_sites->useSse2MathFcns;
     Log("CRT: __use_sse2_mathfcns = %d", *use);
     if (*use == 0 && IsProcessorFeaturePresent(PF_XMMI64_INSTRUCTIONS_AVAILABLE)) {
         DWORD old;
@@ -200,8 +195,8 @@ void ApplyCrt() {
         }
     }
     int ok = 0;
-    for (int i = 0; i < kCrtSiteCount; i++) {
-        const CrtSite& c = kCrtSites[i];
+    for (int i = 0; i < g_sites->crtCount; i++) {
+        const CrtSite& c = g_sites->crt[i];
         uint8_t* p = (uint8_t*)(uintptr_t)c.jne;
         if (memcmp(p, c.bytes, c.len) != 0) {
             Log("CRT: dispatcher 0x%08X skipped: bytes differ", c.dispatcher);
@@ -215,11 +210,11 @@ void ApplyCrt() {
         FlushInstructionCache(GetCurrentProcess(), p, c.len);
         ok++;
     }
-    Log("CRT: %d of %d math dispatchers forced to SSE2", ok, kCrtSiteCount);
+    Log("CRT: %d of %d math dispatchers forced to SSE2", ok, g_sites->crtCount);
     // SSE2 sin/cos/tan still send large arguments to the x87 code: retarget those jumps
     ok = 0;
-    for (int i = 0; i < kCrtBackJumpCount; i++) {
-        const CrtBackJump& b = kCrtBackJumps[i];
+    for (int i = 0; i < g_sites->backCount; i++) {
+        const CrtBackJump& b = g_sites->back[i];
         uint8_t* p = (uint8_t*)(uintptr_t)b.va;
         void* h = detmath::GameCrtHandler(b.op);
         if (p[0] != 0xE9 || b.va + 5 + *(int32_t*)(p + 1) != b.target || !h) {
@@ -234,7 +229,7 @@ void ApplyCrt() {
         ok++;
     }
     Log("CRT: %d of %d sin/cos/tan large-argument exits redirected to deterministic reduction", ok,
-        kCrtBackJumpCount);
+        g_sites->backCount);
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -315,17 +310,18 @@ double __cdecl MathHashBody(double) {
     if (g_cfg.crtSse2) {
         typedef double(__cdecl * CrtFn)(double);
         static const double args[] = { 0.3, -2.5, 1e4, -2e4, 1.2e5, 3.7e6, -1e15, 1e300 };
-        for (int i = 0; i < kCrtBackJumpCount; i++) {
+        for (int i = 0; i < g_sites->backCount; i++) {
             // the cdecl dispatcher (its SSE2 body starts with movlpd xmm0,[esp+4]) whose body is the
             // closest one before the exit
             static const uint8_t kCdecl[6] = { 0x66, 0x0F, 0x12, 0x44, 0x24, 0x04 };
+            const CrtSite* crt = g_sites->crt;
             uint32_t best = 0, bestBody = 0;
-            for (int k = 0; k < kCrtSiteCount; k++) {
-                const uint8_t* nxt = (const uint8_t*)(uintptr_t)(kCrtSites[k].jne + kCrtSites[k].len);
+            for (int k = 0; k < g_sites->crtCount; k++) {
+                const uint8_t* nxt = (const uint8_t*)(uintptr_t)(crt[k].jne + crt[k].len);
                 if (nxt[0] != 0xE9) continue;
                 uint32_t body = (uint32_t)(uintptr_t)nxt + 5 + *(const int32_t*)(nxt + 1);
                 if (memcmp((const void*)(uintptr_t)body, kCdecl, 6) != 0) continue;
-                if (body < kCrtBackJumps[i].va && body > bestBody) { bestBody = body; best = kCrtSites[k].dispatcher; }
+                if (body < g_sites->back[i].va && body > bestBody) { bestBody = body; best = crt[k].dispatcher; }
             }
             if (!best) continue;
             CrtFn fn = (CrtFn)(uintptr_t)best;
@@ -355,7 +351,15 @@ uint32_t MathHash() { detmath::Det1(MathHashBody, 0); return g_hash; }
 DWORD WINAPI Init(LPVOID) {
     LoadConfig();
     Log("ConvictionDesyncFix: D3DXMath=%d X87Trig=%d CrtSse2=%d", g_cfg.d3dxMath, g_cfg.x87Trig, g_cfg.crtSse2);
-    if (!IsGameExe()) { Log("not Conviction_game.exe (base/size mismatch), nothing patched"); return 0; }
+    // the sites themselves are byte-checked before patching
+    int build = scc::GameBuild();
+    g_sites = SitesFor(build);
+    if (!g_sites) {
+        Log("Conviction_game.exe build: %s (not retail 1.04 / Ubisoft Connect 2015), nothing patched",
+            scc::BuildName(build));
+        return 0;
+    }
+    Log("Conviction_game.exe build: %s", scc::BuildName(build));
     ApplyD3DX();
     ApplyX87();
     ApplyCrt();

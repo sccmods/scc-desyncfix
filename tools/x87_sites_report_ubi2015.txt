@@ -1,0 +1,332 @@
+00450E3F fsin OK 00450E3F+5: fsin  ; lea esi, [ebp - 0x2c]
+00450E4F fsin OK 00450E4F+6: fsin  ; fmul st(1) ; fxch st(2)
+00450E58 fsin OK 00450E58+7: fsin  ; fmulp st(1) ; fld dword ptr [ebp + 0x10]
+00451976 fsin OK 00451976+7: fsin  ; fstp dword ptr [ecx] ; add ecx, 4
+004519B1 fpatan OK 004519B1+8: fpatan  ; fld dword ptr [0xf43f9c]
+004519E5 fpatan OK 004519E5+9: fpatan  ; fmulp st(1) ; call 0xdb9ca0
+00451C6E fpatan OK 00451C6E+7: fpatan  ; movss dword ptr [ebp - 8], xmm1
+00451C8C fpatan OK 00451C8C+8: fpatan  ; fmul dword ptr [0xf43fa0]
+00451CF1 fpatan OK 00451CF1+8: fpatan  ; fmul dword ptr [0xf43fa0]
+00451E0B fcos OK 00451E0B+6: fcos  ; movss xmm4, dword ptr [eax]
+00451E4A fsin OK 00451E4A+7: fsin  ; mulss xmm2, dword ptr [ebp - 4]
+004563E4 fsin OK 004563E4+5: fsin  ; fstp dword ptr [ebp - 4]
+004563EF fsin OK 004563EF+5: fsin  ; fstp dword ptr [ebp + 0xc]
+004563FB fsin OK 004563FB+5: fsin  ; fstp dword ptr [ebp - 0x10]
+00456402 fcos OK 00456402+7: fcos  ; movss xmm1, dword ptr [ebp - 0x10]
+0045640E fcos OK 0045640E+7: fcos  ; movss xmm3, dword ptr [ebp - 8]
+0045642B fcos OK 0045642B+5: fcos  ; fstp dword ptr [ebp - 0x14]
+00456550 fpatan OK 00456550+5: fpatan  ; fstp dword ptr [ebp + 0xc]
+0045658B fpatan OK 0045658B+5: fpatan  ; fstp dword ptr [ebp - 4]
+00456596 fpatan OK 00456596+7: fpatan  ; movss xmm1, dword ptr [ebp - 4]
+004565C9 fpatan OK 004565C9+10: fpatan  ; movss xmm0, dword ptr [0xf43f9c]
+00465501 fyl2x OK 004654FD+6: fldln2  ; fxch st(1) ; fyl2x 
+00465AB1 fyl2x OK 00465AB1+8: fyl2x  ; fld qword ptr [0xf49238]
+00465ABD fyl2x OK 00465ABD+9: fyl2x  ; fdivp st(1) ; call 0xdbe500
+00467A83 fsin OK 00467A83+5: fsin  ; pop esi ; fstp dword ptr [eax]
+00467AC7 fcos OK 00467AC7+5: fcos  ; pop esi ; fstp dword ptr [eax]
+00467B0B fptan OK 00467B0B+5: fptan  ; pop esi ; fstp st(0)
+00467B54 fpatan OK 00467B54+5: fpatan  ; fstp dword ptr [eax] ; leave 
+00467ECE fyl2x OK 00467ECE+5: fyl2x  ; fstp dword ptr [eax] ; leave 
+004710D9 fsin OK 004710D9+6: fsin  ; movss xmm6, dword ptr [edx]
+00471117 fcos OK 00471117+7: fcos  ; mulss xmm2, dword ptr [ebp - 4]
+0047C85C fptan OK 0047C85C+8: fptan  ; lea ebx, [esi + 0x17c]
+0047C876 fcos OK 0047C876+7: fcos  ; movss xmm2, dword ptr [ebp - 4]
+0047C966 fptan OK 0047C966+8: fptan  ; lea edi, [esi + 0x1a0]
+0047CA93 fptan OK 0047CA93+9: fptan  ; push esi ; lea esi, [ecx + 0xd8]
+0047CAB5 fcos OK 0047CAB5+7: fcos  ; movss xmm2, dword ptr [ebp - 4]
+0047CB96 fptan OK 0047CB96+6: fptan  ; push esi ; movaps xmm4, xmm2
+0047CD03 fcos OK 0047CD03+5: fcos  ; movaps xmm2, xmm1
+0047CDC9 fptan OK 0047CDC9+6: fptan  ; fstp st(0) ; jbe 0x47cddb
+0047CE1F fcos OK 0047CE1F+5: fcos  ; movaps xmm1, xmm2
+0047CF96 fyl2x OK 0047CF96+8: fyl2x  ; fmul dword ptr [0x1004f6c]
+0047CFC8 fyl2x OK 0047CFC8+8: fyl2x  ; fmul dword ptr [0x1004f6c]
+0047D162 fsin OK 0047D162+5: fsin  ; fmul dword ptr [esi + 0x60]
+0047F0D8 fsin OK 0047F0D8+5: fsin  ; fstp dword ptr [ebp - 0x24]
+0047F11E fcos OK 0047F11E+5: fcos  ; fstp dword ptr [ebp - 0x24]
+004C113A fcos OK 004C113A+5: fcos  ; pop ecx ; pop edi ; pop esi
+004C23C3 fcos OK 004C23C3+8: fcos  ; fstp dword ptr [ebx + 0xbb8]
+004C23CE fcos OK 004C23CE+8: fcos  ; fstp dword ptr [ebx + 0xbbc]
+004C23F1 fcos OK 004C23F1+8: fcos  ; fstp dword ptr [ebx + 0xbb8]
+004C23FF fcos OK 004C23FF+8: fcos  ; fstp dword ptr [ebx + 0xbbc]
+004CAEB0 fpatan OK 004CAEB0+5: fpatan  ; fstp dword ptr [esp]
+004CBE6B fpatan OK 004CBE6B+7: fpatan  ; pop edi ; pop esi ; fstp dword ptr [ecx + 0x2c]
+004CBE83 fcos OK 004CBE83+9: fcos  ; push esi ; push edi ; movss dword ptr [ecx + 0x2c], xmm0
+004CBEA0 fsin OK 004CBEA0+5: fsin  ; fstp dword ptr [ebp - 8]
+004CBEC6 fpatan OK 004CBEC6+6: fpatan  ; movss xmm0, dword ptr [ecx]
+004CBF15 fcos OK 004CBF15+9: fcos  ; push esi ; push edi ; movss dword ptr [ecx + 0xc], xmm0
+004CBF38 fsin OK 004CBF38+5: fsin  ; fstp dword ptr [ebp - 8]
+004CC022 fpatan OK 004CC022+7: fpatan  ; pop edi ; pop esi ; fstp dword ptr [ecx + 0xc]
+004CC0F7 fpatan OK 004CC0F7+5: fpatan  ; fst dword ptr [esp]
+004E248A fpatan OK 004E248A+8: fpatan  ; fstp dword ptr [0x141fcb8]
+004E5E80 fpatan OK 004E5E80+5: fpatan  ; fstp dword ptr [ebp + 0x38]
+004E5ED8 fpatan OK 004E5ED8+5: fpatan  ; fstp dword ptr [ebp + 0x50]
+004E5FC4 fpatan OK 004E5FC4+5: fpatan  ; fstp dword ptr [ebp + 0x68]
+004E609C fpatan OK 004E609C+5: fpatan  ; fld dword ptr [ebp + 0x38]
+004E6D52 fcos OK 004E6D52+8: fcos  ; fstp dword ptr [0x141fcf4]
+004F4DED fsin OK 004F4DED+5: fsin  ; fstp dword ptr [ebp - 4]
+004F4DF7 fcos OK 004F4DF7+7: fcos  ; mulss xmm2, dword ptr [ebp - 4]
+00508523 fcos OK 00508523+8: fcos  ; fstp dword ptr [0x1420008]
+0050B9BC fcos OK 0050B9BC+8: fcos  ; fstp dword ptr [0x1420010]
+0051471A fcos OK 0051471A+8: fcos  ; lea eax, [esi + 0x6e4]
+0051548B fpatan OK 0051548B+5: fpatan  ; fstp dword ptr [ebp - 0xc]
+005156BF fsincos OK 005156BF+5: fsincos  ; mov eax, dword ptr [ebp - 0x14]
+00518867 fsin OK 00518867+5: fsin  ; fld dword ptr [ebp - 0xc]
+005188E6 fsin OK 005188E6+5: fsin  ; fld dword ptr [ebp - 0xc]
+00518964 fsin OK 00518964+5: fsin  ; fld dword ptr [ebp - 0x10]
+00518C1A fsin OK 00518C1A+5: fsin  ; fld dword ptr [ebp - 0xc]
+00518C95 fsin OK 00518C95+5: fsin  ; fld dword ptr [ebp - 0xc]
+00518D13 fsin OK 00518D13+5: fsin  ; fld dword ptr [ebp - 4]
+0051B004 fsin OK 0051B004+10: fsin  ; movss xmm1, dword ptr [0x106ff94]
+0051B038 fcos OK 0051B038+7: fcos  ; movss xmm0, dword ptr [ebp - 0x10]
+0051B9E1 fsin OK 0051B9E1+7: fsin  ; movss xmm0, dword ptr [ebp - 0x24]
+0051BA16 fsin OK 0051BA16+5: fsin  ; mov dword ptr [ebp - 0x14], eax
+0051BA34 fsin OK 0051BA34+7: fsin  ; fxch st(1) ; fsub dword ptr [ebp - 8]
+0051BA3B fsin OK 0051BA3B+7: fsin  ; fdivp st(1) ; fadd dword ptr [ebp - 0x1c]
+0051F578 fcos OK 0051F578+6: fcos  ; fxch st(1) ; fcompi st(1)
+0051F5BE fcos OK 0051F5BE+6: fcos  ; fxch st(1) ; fcompi st(1)
+0052B463 fpatan OK 0052B463+5: fpatan  ; fstp dword ptr [ebp - 0xc]
+0052BB1A fcos OK 0052BB1A+6: fcos  ; fstp dword ptr [eax] ; jbe 0x52bb24
+0052E1B2 fcos OK 0052E1B2+6: fcos  ; pop ecx ; fld dword ptr [ebp - 4]
+0052E27C fcos OK 0052E27C+6: fcos  ; pop ecx ; fld dword ptr [ebp - 4]
+00540627 fptan OK 00540627+8: fptan  ; fstp st(0) ; fmul dword ptr [esp + 0x20]
+00540647 fptan OK 00540647+8: fptan  ; movss xmm5, dword ptr [esp + 0x44]
+005442DE fptan OK 005442DE+10: fptan  ; movss xmm0, dword ptr [ebx + 0xe50]
+00544312 fptan OK 00544312+10: fptan  ; movss xmm0, dword ptr [0xf43f7c]
+00544569 fptan OK 00544569+7: fptan  ; fstp st(0) ; fmul dword ptr [ebp + 0x78]
+00544598 fptan OK 00544598+5: fptan  ; pop ecx ; fstp st(0)
+00544757 fptan OK 00544757+7: fptan  ; fstp st(0) ; fmul dword ptr [ebp + 0x78]
+00544786 fptan OK 00544786+5: fptan  ; pop ecx ; fstp st(0)
+00545379 fsin OK 00545379+5: fsin  ; fmul dword ptr [ebp + 0xc]
+005455A2 fsin OK 005455A2+5: fsin  ; fstp dword ptr [ebp - 8]
+0055248E fcos OK 0055248E+6: fcos  ; fxch st(1) ; fcompi st(1)
+0056C292 fcos OK 0056C292+6: fcos  ; pop ecx ; fld dword ptr [ebp + 8]
+00578C21 fsin OK 00578C21+5: fsin  ; fstp dword ptr [ebp - 4]
+00578C2B fcos OK 00578C2B+7: fcos  ; mulss xmm2, dword ptr [ebp - 4]
+00578C60 fcos OK 00578C60+6: fcos  ; fmul dword ptr [esp + 8]
+00578C68 fsin OK 00578C68+6: fsin  ; fmul dword ptr [esp + 8]
+00578EE7 fcos OK 00578EE7+6: fcos  ; fmul dword ptr [esp + 8]
+00578EEF fsin OK 00578EEF+6: fsin  ; fmul dword ptr [esp + 8]
+0057CF10 fcos OK 0057CF10+6: fcos  ; fxch st(1) ; fsin 
+0057CF14 covered by previous window
+0057D032 fcos OK 0057D032+5: fcos  ; movaps xmm2, xmm1
+0057D05B fsin OK 0057D05B+5: fsin  ; movaps xmm6, xmm2
+0057D8E3 fcos OK 0057D8E3+6: fcos  ; fmul dword ptr [esp + 8]
+0057D8EB fsin OK 0057D8EB+6: fsin  ; fmul dword ptr [esp + 8]
+00596627 fcos OK 00596627+10: fcos  ; push esi ; push esi ; mov edx, dword ptr [ebx + 0x134]
+005C058D fcos OK 005C058D+6: fcos  ; fstp dword ptr [esp + 0x24]
+005CCD1D fpatan OK 005CCD1D+5: fpatan  ; fstp dword ptr [ebp - 0xc]
+005CCD36 fsincos OK 005CCD36+5: fsincos  ; mov eax, dword ptr [ebp + 0xc]
+005CD3FF fsincos OK 005CD3FF+5: fsincos  ; mov eax, dword ptr [ebp - 0x18]
+005CD41A fsincos OK 005CD41A+5: fsincos  ; mov eax, dword ptr [ebp - 0x14]
+005CD43F fpatan OK 005CD43C+5: fadd dword ptr [ebp - 8] ; fpatan 
+005CE379 fpatan OK 005CE379+10: fpatan  ; movss xmm1, dword ptr [0x107f678]
+005CE3C8 fsincos OK 005CE3C8+5: fsincos  ; mov eax, dword ptr [ebp + 0xc]
+005CF385 fpatan OK 005CF385+5: fpatan  ; fstp dword ptr [ebp - 8]
+005CF3D8 fsincos OK 005CF3D8+5: fsincos  ; mov eax, dword ptr [ebp + 0xc]
+00608CC8 fcos OK 00608CC8+7: fcos  ; movss xmm0, dword ptr [ebp - 4]
+00609664 fcos OK 00609664+6: fcos  ; pop ecx ; fld dword ptr [ebp - 8]
+0060F440 fcos OK 0060F440+8: fcos  ; fstp dword ptr [0x1422c04]
+006156B0 fcos OK 006156B0+9: fcos  ; pop ecx ; fstp dword ptr [0x1422e40]
+00628B76 fcos OK 00628B76+6: fcos  ; pop ecx ; fld dword ptr [ebp - 0x10]
+0062E584 fcos OK 0062E584+5: fcos  ; fld dword ptr [ebp - 8]
+0062F8D7 fcos OK 0062F8D7+5: fcos  ; fstp dword ptr [ebp - 4]
+0063BFE6 fsin OK 0063BFE6+5: fsin  ; fld dword ptr [ecx + 4]
+0063BFEF fcos OK 0063BFEF+6: fcos  ; fmul st(1) ; fmul st(3)
+0063BFF9 fsin OK 0063BFF9+6: fsin  ; fmul st(1) ; fmulp st(2)
+0063C006 fcos OK 0063C006+7: fcos  ; fmulp st(1) ; fstp dword ptr [eax + 8]
+0063CDB0 fcos OK 0063CDB0+8: fcos  ; fstp dword ptr [0x142421c]
+0063D81F fcos OK 0063D81F+8: fcos  ; fstp dword ptr [0x1424224]
+0063DF39 fpatan OK 0063DF39+5: fpatan  ; fstp dword ptr [esp]
+006546AE fpatan OK 006546AE+8: fpatan  ; fld dword ptr [0x1077a48]
+00677FB1 fcos OK 00677FB1+8: fcos  ; fstp dword ptr [esi + 0xf0]
+0067DA55 fcos OK 0067DA55+5: fcos  ; fstp dword ptr [ebp + 0xc]
+0067DA7A fcos OK 0067DA7A+5: fcos  ; fstp dword ptr [ebp + 8]
+0067DAA1 fcos OK 0067DAA1+5: fcos  ; fstp dword ptr [ebp + 0x14]
+0067DAC2 fcos OK 0067DAC2+5: fcos  ; fstp dword ptr [ebp + 0x10]
+006831F5 fcos OK 006831F5+8: fcos  ; fstp dword ptr [ebx + 0x84]
+00685AC4 fsin OK 00685AC4+8: fsin  ; add esi, 0x94
+00685AE7 fsin OK 00685AE7+5: fsin  ; fstp dword ptr [ebp - 8]
+00685AFB fsin OK 00685AFB+5: fsin  ; fstp dword ptr [ebp - 4]
+006869B4 fpatan OK 006869B4+8: fpatan  ; fstp dword ptr [ebx + 0x1a8]
+00686C9F fptan OK 00686C9F+5: fptan  ; mov ecx, dword ptr [ebp + 0x18]
+00686CB4 fptan OK 00686CB4+10: fptan  ; fstp st(0) ; fmul dword ptr [eax + 0x198]
+0068BFE6 fcos OK 0068BFE6+8: fcos  ; fstp dword ptr [ebx + 0x160]
+00690A79 fcos OK 00690A79+5: fcos  ; fld dword ptr [ebp + 0xc]
+00690A8C fcos OK 00690A8C+5: fcos  ; fld dword ptr [ebp + 0xc]
+006939F3 fcos OK 006939F3+5: fcos  ; fstp dword ptr [ecx + 0x64]
+00694591 fcos OK 00694591+8: fcos  ; fstp dword ptr [esi + 0x164]
+006945A1 fcos OK 006945A1+8: fcos  ; fstp dword ptr [esi + 0x168]
+006945B1 fcos OK 006945B1+8: fcos  ; fst dword ptr [esi + 0x180]
+006945C1 fcos OK 006945C1+8: fcos  ; fst dword ptr [esi + 0x184]
+006945DD fcos OK 006945DD+8: fcos  ; fstp dword ptr [esi + 0x11c]
+0069464A fcos OK 0069464A+8: fcos  ; fstp dword ptr [esi + 0x1c4]
+0069465A fcos OK 0069465A+8: fcos  ; fstp dword ptr [esi + 0x1c8]
+0069466A fcos OK 0069466A+8: fcos  ; fstp dword ptr [esi + 0x1d4]
+0069467A fcos OK 0069467A+8: fcos  ; fstp dword ptr [esi + 0x1d0]
+0069468A fcos OK 0069468A+8: fcos  ; fstp dword ptr [esi + 0x1cc]
+0069469A fcos OK 0069469A+8: fcos  ; fstp dword ptr [esi + 0x1e8]
+006946AA fcos OK 006946AA+8: fcos  ; fstp dword ptr [esi + 0x1ec]
+006946BA fcos OK 006946BA+8: fcos  ; fstp dword ptr [esi + 0x1f0]
+006946CA fcos OK 006946CA+8: fcos  ; fstp dword ptr [esi + 0x1f4]
+006946F4 fcos OK 006946F4+5: fcos  ; fstp dword ptr [eax + 0x1c]
+00694720 fcos OK 00694720+5: fcos  ; fstp dword ptr [eax + 0x1c]
+006A566E fcos OK 006A566E+5: fcos  ; fstp dword ptr [ebp + 0xc]
+006A69A8 fcos OK 006A69A8+8: fcos  ; lea eax, [ebx + 0x94]
+006D1A05 fsin OK 006D1A05+6: fsin  ; movss dword ptr [eax], xmm0
+006D1F3F fcos OK 006D1F3F+9: fcos  ; pop ecx ; fstp dword ptr [esi + 0x7f4]
+006D2D95 fsin OK 006D2D95+7: fsin  ; push esi ; push ecx ; lea ecx, [ebp - 0x58]
+006D3E28 fcos OK 006D3E28+10: fcos  ; movss xmm0, dword ptr [ebx + 0x220]
+006D41CA fcos OK 006D41CA+6: fcos  ; movss dword ptr [eax], xmm0
+006D546D fsin OK 006D546D+5: fsin  ; fstp dword ptr [ebp + 8]
+006F81C1 fpatan OK 006F81C1+5: fpatan  ; xorps xmm0, xmm0
+006F824F fpatan OK 006F824F+5: fpatan  ; push edi ; fstp dword ptr [edi]
+006F8278 fpatan OK 006F8278+5: fpatan  ; push ebx ; fstp dword ptr [ebx]
+006F82A1 fpatan OK 006F82A1+5: fpatan  ; fstp dword ptr [ecx] ; push ecx
+006F867D fcos OK 006F867D+5: fcos  ; fld dword ptr [ebp - 4]
+006F8682 fsin OK 006F8682+5: fsin  ; fld dword ptr [ebp - 8]
+006F8687 fcos OK 006F8687+5: fcos  ; fld dword ptr [ebp - 8]
+006F868C fsin OK 006F868C+6: fsin  ; fmulp st(3) ; fmulp st(1)
+006F88AF fpatan OK 006F88AF+6: fpatan  ; push ecx ; fsubr dword ptr [edi + 0x28]
+006F8C4C fpatan OK 006F8C4C+5: fpatan  ; fstp dword ptr [ebp + 8]
+006F911A fcos OK 006F911A+5: fcos  ; fstp dword ptr [ebp - 0xc]
+006F911F fsin OK 006F911F+5: fsin  ; fstp dword ptr [ebp - 8]
+006F931B fpatan OK 006F931B+5: fpatan  ; push 1 ; push edi
+006F9626 fpatan OK 006F9626+6: fpatan  ; push eax ; fstp dword ptr [ebp - 0xc]
+006F963A fpatan OK 006F963A+6: fpatan  ; push eax ; fstp dword ptr [ebp - 8]
+006F9A15 fpatan OK 006F9A15+9: fpatan  ; push esi ; fld dword ptr [ebx + 0x754]
+006F9CE2 fpatan OK 006F9CE2+5: fpatan  ; fstp dword ptr [ebp - 0x10]
+006F9F3E fpatan OK 006F9F3E+5: fpatan  ; push edi ; mov ecx, esi
+006FA02F fpatan OK 006FA02F+8: fpatan  ; or dword ptr [esi + 0xb8], ebx
+006FA7F9 fcos OK 006FA7F9+7: fcos  ; movss xmm3, dword ptr [ebp + 0x6c]
+006FA828 fsin OK 006FA828+5: fsin  ; fstp dword ptr [ebp + 0x68]
+006FA8B2 fcos OK 006FA8B2+7: fcos  ; movss xmm3, dword ptr [ebp + 0x6c]
+006FA8E1 fsin OK 006FA8E1+5: fsin  ; fstp dword ptr [ebp + 0x68]
+006FA969 fcos OK 006FA969+7: fcos  ; movss xmm3, dword ptr [ebp + 0x6c]
+006FA998 fsin OK 006FA998+5: fsin  ; fstp dword ptr [ebp + 0x68]
+006FAB8A fpatan OK 006FAB8A+8: fpatan  ; fsub dword ptr [ebx + 0x81c]
+006FABCF fpatan OK 006FABCF+5: fpatan  ; and byte ptr [ebp + 0x7b], al
+006FAC7D fpatan OK 006FAC7D+8: fpatan  ; fsub dword ptr [ebx + 0x758]
+006FAC98 fpatan OK 006FAC98+5: fpatan  ; fld dword ptr [ebp + 0x58]
+006FAD08 fpatan OK 006FAD08+5: fpatan  ; fld dword ptr [ebp - 0x5c]
+006FAF6F fpatan OK 006FAF6F+9: fpatan  ; push ebx ; fld dword ptr [esi + 0x814]
+006FB102 fpatan OK 006FB102+5: fpatan  ; mov edi, dword ptr [ebp - 0xc]
+006FD2E8 fpatan OK 006FD2E8+6: fpatan  ; cvtsi2ss xmm1, eax
+006FDB41 fpatan OK 006FDB41+5: fpatan  ; fstp dword ptr [ebp - 0xc]
+006FDB73 fpatan OK 006FDB73+6: fpatan  ; push eax ; fsubr dword ptr [ebp - 0xc]
+006FDFA3 fpatan OK 006FDFA3+5: fpatan  ; fsubr dword ptr [esi + 0x28]
+006FE19C fpatan OK 006FE19C+5: fpatan  ; push edi ; fstp dword ptr [edi]
+006FE1C5 fpatan OK 006FE1C5+5: fpatan  ; push edi ; fstp dword ptr [edi]
+006FE1EE fpatan OK 006FE1EE+5: fpatan  ; push esi ; fstp dword ptr [esi]
+00700292 fpatan OK 00700292+6: fpatan  ; subss xmm0, xmm1
+00700AB3 fcos OK 00700AB3+5: fcos  ; fstp dword ptr [esp]
+00718D35 fcos OK 00718D35+5: fcos  ; fstp dword ptr [ebp - 0x14]
+00718D3A fsin OK 00718D3A+5: fsin  ; fstp dword ptr [ebp - 0x10]
+00718D64 fcos OK 00718D64+5: fcos  ; fstp dword ptr [ebp - 0x14]
+00718D69 fsin OK 00718D69+5: fsin  ; fstp dword ptr [ebp - 0x10]
+0071ADE9 fpatan OK 0071ADE9+6: fpatan  ; mov ecx, dword ptr [esp + 0x20]
+00727386 fpatan OK 00727386+5: fpatan  ; mov ecx, dword ptr [ebx + 0x5c]
+00727486 fpatan OK 00727486+8: fpatan  ; mov ecx, dword ptr [ebx + 0x144]
+00732579 fcos OK 00732579+6: fcos  ; pop ecx ; mov ecx, dword ptr [ebx + 0x5c]
+00734EF6 fcos OK 00734EF6+6: fcos  ; pop ecx ; fld dword ptr [ebp - 0x14]
+00734F0E fcos OK 00734F0E+6: fcos  ; pop ecx ; fld dword ptr [ebp - 0xc]
+007385CB fcos OK 007385CB+5: fcos  ; xorps xmm0, xmm0
+00754ED8 fcos OK 00754ED8+7: fcos  ; fchs  ; fld dword ptr [ebp - 0xc]
+00754F7F fcos OK 00754F7F+5: fcos  ; fld dword ptr [ebp - 0xc]
+00764F7A fcos OK 00764F7A+5: fcos  ; fstp dword ptr [ebp - 4]
+00765006 fcos OK 00765006+5: fcos  ; fstp dword ptr [ebp - 8]
+00777D4C fpatan OK 00777D4C+8: fpatan  ; fstp dword ptr [ebp + 0x9c]
+00777DE5 fpatan OK 00777DE5+6: fpatan  ; push edi ; fstp dword ptr [ebp - 4]
+00777ED5 fpatan OK 00777ED5+10: fpatan  ; mov ecx, esi ; fmul dword ptr [0x107eb7c]
+0077846A fpatan OK 0077846A+9: fpatan  ; fstp dword ptr [esi] ; call 0x4517b2
+0077847C fpatan OK 0077847C+7: fpatan  ; movss dword ptr [esi + 4], xmm0
+0077856A fpatan OK 0077856A+7: fpatan  ; mov ecx, esi ; fstp dword ptr [esp]
+007785D4 fpatan OK 007785D4+5: fpatan  ; fstp dword ptr [esp]
+007787BA fpatan OK 007787BA+5: fpatan  ; fstp dword ptr [ebp + 0x60]
+007787D3 fpatan OK 007787D3+6: fpatan  ; push eax ; fstp dword ptr [ebp + 0x7c]
+00778E6B fpatan OK 00778E6B+6: fpatan  ; push eax ; fstp dword ptr [ebp + 0x6c]
+00778E85 fpatan OK 00778E85+6: fpatan  ; push eax ; fstp dword ptr [ebp + 0x7c]
+007D18DB fpatan OK 007D18DB+5: fpatan  ; fstp dword ptr [ebp - 0x18]
+007D1937 fsincos OK 007D1937+5: fsincos  ; mov eax, dword ptr [ebp - 0x14]
+008364EB fsin OK 008364EB+5: fsin  ; fstp dword ptr [ebp - 4]
+008364F5 fcos OK 008364F5+7: fcos  ; mulss xmm2, dword ptr [ebp - 4]
+00837A7C fpatan OK 00837A7C+7: fpatan  ; movss dword ptr [ebp - 0xc], xmm0
+0083A327 fpatan OK 0083A327+6: fpatan  ; fstp dword ptr [esp + 0x3c]
+0083A46D fpatan OK 0083A46D+6: fpatan  ; fstp dword ptr [esp + 0x28]
+0083A887 fsin OK 0083A887+6: fsin  ; fmul dword ptr [esp + 0x24]
+0083AEE8 fpatan OK 0083AEE8+8: fpatan  ; mov eax, dword ptr [eax + 0xc4]
+0083B00D fpatan OK 0083B00D+6: fpatan  ; fadd dword ptr [esp + 0x18]
+0083B015 fcos OK 0083B015+6: fcos  ; fstp dword ptr [esp + 0x38]
+0083B01B fsin OK 0083B01B+6: fsin  ; fstp dword ptr [esp + 0x3c]
+0083B111 fsin OK 0083B111+8: fsin  ; movss dword ptr [esp + 0x10], xmm1
+0083B129 fcos OK 0083B129+6: fcos  ; fstp dword ptr [esp + 0x20]
+0083B142 fcos OK 0083B142+8: fcos  ; movss dword ptr [esp + 0x10], xmm1
+0083B162 fsin OK 0083B162+6: fsin  ; fstp dword ptr [esp + 0x4c]
+0083DE1B fpatan OK 0083DE1B+5: fpatan  ; xorps xmm0, xmm0
+0083DE99 fpatan OK 0083DE99+6: fpatan  ; fstp dword ptr [esp + 0x20]
+0083E0A9 fpatan OK 0083E0A9+6: fpatan  ; fstp dword ptr [esp + 0x28]
+0083EA90 fpatan OK 0083EA90+11: fpatan  ; mov eax, dword ptr [ecx] ; lea edx, [esp + 0xd8]
+0083ED4A fpatan OK 0083ED4A+6: fpatan  ; fstp dword ptr [esp + 0x24]
+0083F34E fpatan OK 0083F34E+7: fpatan  ; push eax ; fstp dword ptr [esp + 0x1c]
+0083F513 fpatan OK 0083F513+7: fpatan  ; push eax ; fstp dword ptr [esp + 0x4c]
+0083F575 fpatan OK 0083F575+7: fpatan  ; push eax ; fstp dword ptr [esp + 0x60]
+0083F653 fpatan OK 0083F653+9: fpatan  ; fstp dword ptr [esp + 0x98]
+008402C6 fsin OK 008402C6+5: fsin  ; fmul dword ptr [ebp + 8]
+008402FA fsin OK 008402FA+5: fsin  ; fmul dword ptr [ebp + 8]
+0084034F fsin OK 0084034F+5: fsin  ; fmul dword ptr [ebp + 8]
+0084036F fsin OK 0084036F+10: fsin  ; fld st(1) ; fmul dword ptr [0x10da008]
+00840379 fsin OK 00840379+10: fsin  ; faddp st(1) ; fmul qword ptr [0x10da000]
+0084038B fsin OK 0084038B+8: fsin  ; fmul qword ptr [0xf4a188]
+0084039D fsin OK 0084039D+8: fsin  ; fmul dword ptr [0xf496b8]
+0086C6C4 fsin OK 0086C6C4+5: fsin  ; fstp dword ptr [ebp + 0x54]
+0086C6CE fcos OK 0086C6CE+5: fcos  ; movaps xmm0, xmm5
+0086C8DC fsin OK 0086C8DC+5: fsin  ; fstp dword ptr [ebp + 0x54]
+0086C8E6 fcos OK 0086C8E6+5: fcos  ; movaps xmm0, xmm5
+0086E087 fsin OK 0086E087+6: fsin  ; fld1  ; fadd st(1), st(0)
+0087B5D8 fptan OK 0087B5D8+10: fptan  ; fstp st(0) ; fmul dword ptr [0xf3bb64]
+0087B5E4 fpatan OK 0087B5E4+6: fpatan  ; fptan  ; fstp st(0)
+0087B5E6 covered by previous window
+0087B5EF fpatan OK 0087B5EF+8: fpatan  ; fmul dword ptr [0x10dfc44]
+0089C588 fptan OK 0089C588+6: fptan  ; movsd dword ptr es:[edi], dword ptr [esi] ; sub esp, 0xc
+0089C5B2 fcos OK 0089C5B2+8: fcos  ; movss dword ptr [esp + 0x44], xmm0
+0089D9D3 fptan OK 0089D9D3+10: fptan  ; fstp st(0) ; fimul dword ptr [ebx + 0xdc]
+0089DA01 fpatan OK 0089DA01+8: fpatan  ; fadd st(0), st(0) ; fstp dword ptr [esp + 0x6c]
+008AD9FD fsin OK 008AD9FD+5: fsin  ; fstp dword ptr [ebp - 4]
+008ADA02 fcos OK 008ADA02+5: fcos  ; fstp dword ptr [ebp - 8]
+008ADB52 fsin OK 008ADB52+5: fsin  ; fmul dword ptr [ecx + 0x6c]
+008ADB67 fsin OK 008ADB67+5: fsin  ; fmul dword ptr [ecx + 0x7c]
+008ADB7A fsin OK 008ADB7A+5: fsin  ; fmul dword ptr [ecx + 0x70]
+008ADB8F fsin OK 008ADB8F+8: fsin  ; fmul dword ptr [ecx + 0x80]
+008B7753 fptan OK 008B7753+8: fptan  ; movss dword ptr [esp + 0x1c], xmm0
+008B78D6 fcos OK 008B78D6+7: fcos  ; movss xmm1, dword ptr [ebp - 0x30]
+008B78FC fcos OK 008B78FC+5: fcos  ; fstp dword ptr [ebp - 8]
+008CE3A4 fptan OK 008CE3A4+6: fptan  ; fstp st(0) ; fdivp st(1)
+00D6F478 SKIP decode disagreement
+00D7FCC4 fcos OK 00D7FCC4+8: fcos  ; movss xmm3, dword ptr [esp + 0x64]
+00D7FD0F fsin OK 00D7FD0F+6: fsin  ; fstp dword ptr [esp + 0x20]
+00DB6C8B fsin OK 00DB6C8B+7: fsin  ; movss dword ptr [ebp + 8], xmm0
+00DB6CA5 fsin OK 00DB6CA5+6: fsin  ; fdivp st(3) ; fxch st(2)
+00DB6CB0 fsin OK 00DB6CB0+6: fsin  ; fmulp st(1) ; fxch st(1)
+00DB6CB9 fsin OK 00DB6CB9+6: fsin  ; fdivp st(1) ; fstp dword ptr [edi]
+00DB7DD3 SKIP decode disagreement
+00DB7DE5 fsin OK 00DB7DE5+10: fsin  ; fdivp st(1) ; fmul dword ptr [0x107f678]
+00DBE5AA fyl2x OK 00DBE5AA+7: fyl2x  ; call 0xdd01d0
+00DBEEC1 fpatan OK 00DBEEBD+6: fsqrt  ; fxch st(1) ; fpatan 
+00DBFA8F fpatan OK 00DBFA8B+6: fmulp st(1) ; fsqrt  ; fpatan 
+00DC147D fsin SKIP fnstsw follows
+00DC14B4 fsin OK 00DC14B0+6: jp 0xdc14aa ; fstp st(1) ; fsin 
+00DC15AD fcos SKIP fnstsw follows
+00DC15E4 fcos OK 00DC15E0+6: jp 0xdc15da ; fstp st(1) ; fcos 
+00DC1BED fptan SKIP fnstsw follows
+00DC1C26 fptan OK 00DC1C26+6: fptan  ; fstp st(0) ; jmp 0xdc1bf7
+00DC2803 fyl2x OK 00DC27FF+6: fldln2  ; fxch st(1) ; fyl2x 
+00DC2B63 fyl2x OK 00DC2B5F+6: fldlg2  ; fxch st(1) ; fyl2x 
+00DCFD9D fyl2x OK 00DCFD9D+11: fyl2x  ; jmp 0xdcfdae ; mov byte ptr [ebp - 0x90], 0xfe
+00DCFE31 fyl2x OK 00DCFE31+10: fyl2x  ; ret  ; mov byte ptr [ebp - 0x90], 2
+00DCFE55 fyl2x OK 00DCFE55+8: fyl2x  ; ret  ; jmp 0xdd00ab
+00DCFF2E f2xm1 OK 00DCFF26+10: fnstsw word ptr [ebp - 0xa0] ; fabs  ; f2xm1 
+00DD01DA f2xm1 OK 00DD01DA+6: f2xm1  ; fld1  ; faddp st(1)
+00DD2FF5 fpatan OK 00DD2FF5+5: fpatan  ; ret  ; fptan 
+00DD2FF8 covered by previous window
+00DD6AAB fpatan OK 00DD6AAB+6: fpatan  ; or cl, cl ; je 0xdd6ab5
+006FAD10 fpatan OK via dead bytes of window 006FAC98 (now +10)
+00DC1ACF fpatan SKIP fwd: branch target 00DC1AD1 inside window | back0: branch target 00DC1ACD inside window | back1: branch target 00DC1AD1 inside window | back2: branch target 00DC1AD1 inside window

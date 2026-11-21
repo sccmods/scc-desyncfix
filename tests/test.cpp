@@ -4,7 +4,8 @@
 //  2. The patcher on synthetic code shaped like the real windows (plain copy, CALL/JMP/Jcc
 //     relocation, cave), executed for real.
 //  3. The deterministic D3DX functions vs. the real d3dx10_41.dll (reference path).
-//  4. The generated site tables vs. the bytes of Conviction_game.exe.
+//  4. The generated site tables of the exe's build (retail 1.04 or Ubisoft Connect 2015) vs. the
+//     bytes of Conviction_game.exe.
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
 #include <stdio.h>
@@ -15,7 +16,8 @@
 #include "../src/detmath.h"
 #include "../src/d3dxdet.h"
 #include "../src/patcher.h"
-#include "../src/crt_sites.h"
+#include "../src/sites.h"
+#include "scc.h"
 #include "ref_trig.h"
 
 static int g_fail = 0;
@@ -533,9 +535,17 @@ static void TestTables(const char* exePath) {
     if (!m) { printf("  %s not loadable - skipped\n", exePath); return; }
     uint8_t* img = (uint8_t*)((uintptr_t)m & ~(uintptr_t)3);
     auto at = [&](uint32_t va) { return img + (va - 0x400000); };
+    // the tables of the exe's build, chosen the way the ASI does (scc::GameBuild reads 0x400000)
+    int build = scc::BuildOf(img, 0x4BF6EA5E, 0x1121000, 0x55DC9376, 0x1122000);
+    const SiteTables* t = SitesFor(build);
+    printf("  %s: %s\n", exePath, scc::BuildName(build));
+    CHECK(t, "unknown exe build: no site tables");
+    if (!t) { FreeLibrary(m); return; }
+    const X87Site* x87 = t->x87;
+    const CrtSite* crt = t->crt;
     int ok = 0, trig = 0;
-    for (int i = 0; i < kX87SiteCount; i++) {
-        const X87Site& s = kX87Sites[i];
+    for (int i = 0; i < t->x87Count; i++) {
+        const X87Site& s = x87[i];
         bool same = memcmp(at(s.va), s.bytes, s.len) == 0;
         CHECK(same, "site %08X bytes differ from exe", s.va);
         int tot = 0;
@@ -552,8 +562,8 @@ static void TestTables(const char* exePath) {
         CHECK(tot == s.len && (s.cave ? s.len == 2 : s.len >= 5), "site %08X length", s.va);
         if (s.cave) {
             bool hosted = false;
-            for (int j = 0; j < kX87SiteCount; j++) {
-                const X87Site& h = kX87Sites[j];
+            for (int j = 0; j < t->x87Count; j++) {
+                const X87Site& h = x87[j];
                 if (!h.cave && s.cave >= h.va + 5 && s.cave + 5 <= h.va + h.len) hosted = true;
             }
             const uint8_t* c = at(s.cave);
@@ -562,13 +572,20 @@ static void TestTables(const char* exePath) {
         }
         if (same) ok++;
     }
+    CHECK(trig == 326, "%d trig instructions in the windows, expected 326", trig);
     int crtok = 0;
-    for (int i = 0; i < kCrtSiteCount; i++)
-        if (memcmp(at(kCrtSites[i].jne), kCrtSites[i].bytes, kCrtSites[i].len) == 0) crtok++;
-        else CHECK(false, "crt %08X bytes differ", kCrtSites[i].jne);
+    for (int i = 0; i < t->crtCount; i++)
+        if (memcmp(at(crt[i].jne), crt[i].bytes, crt[i].len) == 0) crtok++;
+        else CHECK(false, "crt %08X bytes differ", crt[i].jne);
+    // __use_sse2_mathfcns: in .data, read by "cmp dword ptr [flag], 0" at every dispatcher
+    for (int i = 0; i < t->crtCount; i++) {
+        const uint8_t* d = at(crt[i].dispatcher);
+        CHECK(d[0] == 0x83 && d[1] == 0x3D && *(const uint32_t*)(d + 2) == t->useSse2MathFcns && d[6] == 0,
+              "crt %08X does not test __use_sse2_mathfcns %08X", crt[i].dispatcher, t->useSse2MathFcns);
+    }
     int backok = 0;
-    for (int i = 0; i < kCrtBackJumpCount; i++) {
-        const CrtBackJump& b = kCrtBackJumps[i];
+    for (int i = 0; i < t->backCount; i++) {
+        const CrtBackJump& b = t->back[i];
         const uint8_t* p = at(b.va);
         bool good = p[0] == 0xE9 && b.va + 5 + *(const int32_t*)(p + 1) == b.target &&
                     detmath::GameCrtHandler(b.op) != nullptr;
@@ -576,8 +593,8 @@ static void TestTables(const char* exePath) {
         if (good) backok++;
     }
     printf("  tables: %d/%d x87 windows (%d trig instructions), %d/%d CRT dispatchers, %d/%d sin/cos/tan "
-           "large-argument exits match the exe\n", ok, kX87SiteCount, trig, crtok, kCrtSiteCount, backok,
-           kCrtBackJumpCount);
+           "large-argument exits match the exe\n", ok, t->x87Count, trig, crtok, t->crtCount, backok,
+           t->backCount);
     FreeLibrary(m);
 }
 
