@@ -184,6 +184,7 @@ void ApplyX87() {
 
 void ApplyCrt() {
     if (!g_cfg.crtSse2) { Log("CRT: disabled (CrtSse2=0)"); return; }
+    if (!g_sites->useSse2MathFcns) { Log("CRT: Steam SSE2 flag is unmapped; left alone"); return; }
     volatile int* use = (volatile int*)(uintptr_t)g_sites->useSse2MathFcns;
     Log("CRT: __use_sse2_mathfcns = %d", *use);
     if (*use == 0 && IsProcessorFeaturePresent(PF_XMMI64_INSTRUCTIONS_AVAILABLE)) {
@@ -360,6 +361,10 @@ DWORD WINAPI Init(LPVOID) {
         return 0;
     }
     Log("Conviction_game.exe build: %s", scc::BuildName(build));
+    if (build == scc::BUILD_STEAM)
+        Log("Steam mapped tables: x87 %d/%d, CRT %d/%d, exits %d/%d; unmapped sites left alone",
+            g_sites->x87Count, kX87SiteCount_ubi2015, g_sites->crtCount, kCrtSiteCount_ubi2015,
+            g_sites->backCount, kCrtBackJumpCount_ubi2015);
     ApplyD3DX();
     ApplyX87();
     ApplyCrt();
